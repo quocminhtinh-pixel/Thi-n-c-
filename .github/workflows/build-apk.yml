@@ -74,8 +74,17 @@ jobs:
       - name: Build Debug APK
         shell: bash
         run: |
-          chmod +x gradlew
-          ./gradlew :app:assembleDebug \
+          if [ -f ./gradlew ]; then
+            chmod +x gradlew
+            GRADLE_CMD="./gradlew"
+          else
+            echo "gradlew not found — downloading Gradle 9.3.1..."
+            curl -fsSL https://services.gradle.org/distributions/gradle-9.3.1-bin.zip -o /tmp/gradle.zip
+            mkdir -p /tmp/gradle
+            unzip -q /tmp/gradle.zip -d /tmp/gradle
+            GRADLE_CMD="/tmp/gradle/gradle-9.3.1/bin/gradle"
+          fi
+          "$GRADLE_CMD" :app:assembleDebug \
             --no-daemon \
             --stacktrace \
             -Dorg.gradle.jvmargs="-Xmx3g -Dfile.encoding=UTF-8" \
