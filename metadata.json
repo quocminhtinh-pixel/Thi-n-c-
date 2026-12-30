@@ -1,0 +1,6 @@
+{
+  "name": "Thiên Cơ",
+  "description": "Ứng dụng huyền học cao cấp tích hợp Tử Vi Đẩu Số, Chiêm Tinh Hoàng Đạo, Tarot 78 lá, Kinh Dịch 64 quẻ, Thần Số Học, Cổ Ngữ Runes và luận giải AI chuyên sâu.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

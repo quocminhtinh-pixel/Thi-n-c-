@@ -1,0 +1,140 @@
+{
+  "entities": {
+    "BirthProfile": {
+      "title": "BirthProfile",
+      "description": "User birth chart profile used for Vietnamese Lunar Calendar, Tu Vi Dau So, Western Astrology, and Numerology calculations.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the profile owner."
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Full name (1 to 60 characters)."
+        },
+        "birthYear": {
+          "type": "integer",
+          "description": "Gregorian birth year (1900 to 2100)."
+        },
+        "birthMonth": {
+          "type": "integer",
+          "description": "Gregorian birth month (1 to 12)."
+        },
+        "birthDay": {
+          "type": "integer",
+          "description": "Gregorian birth day (1 to 31)."
+        },
+        "birthHourIndex": {
+          "type": "integer",
+          "description": "Earthly branch birth hour index (0 for Ty through 11 for Hoi)."
+        },
+        "birthMinute": {
+          "type": "integer",
+          "description": "Birth minute (0 to 59)."
+        },
+        "gender": {
+          "type": "string",
+          "enum": ["MALE", "FEMALE"],
+          "description": "Gender used for Tu Vi Am/Duong Nam/Nu direction."
+        },
+        "birthPlace": {
+          "type": "string",
+          "description": "Optional city or province of birth (max 80 chars)."
+        },
+        "primaryProfile": {
+          "type": "boolean",
+          "description": "Whether this is the user's active primary birth profile."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "displayName",
+        "birthYear",
+        "birthMonth",
+        "birthDay",
+        "birthHourIndex",
+        "birthMinute",
+        "gender",
+        "primaryProfile",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "SavedReading": {
+      "title": "SavedReading",
+      "description": "Archived divination reading across Tarot, I-Ching, Runes, Tu Vi, Astrology, Numerology, or AI Oracle.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the reading owner."
+        },
+        "category": {
+          "type": "string",
+          "enum": ["TAROT", "ICHING", "RUNES", "TUVI", "ASTROLOGY", "NUMEROLOGY", "ORACLE_AI", "LENORMAND", "PLAYING_CARDS", "XAM", "BATTU", "FENGSHUI", "COMPATIBILITY", "HUMAN_DESIGN", "DREAM"],
+          "description": "Divination system category."
+        },
+        "title": {
+          "type": "string",
+          "description": "Reading headline (1 to 120 chars)."
+        },
+        "question": {
+          "type": "string",
+          "description": "Optional user question (max 500 chars)."
+        },
+        "summary": {
+          "type": "string",
+          "description": "Concise summary (1 to 600 chars)."
+        },
+        "details": {
+          "type": "string",
+          "description": "Full reading interpretation text (max 12000 chars)."
+        },
+        "symbols": {
+          "type": "array",
+          "description": "Up to 12 drawn card, hexagram, or rune labels."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "category",
+        "title",
+        "summary",
+        "symbols",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/profiles/{profileId}": {
+      "schema": { "$ref": "#/entities/BirthProfile" },
+      "description": "Per-user saved birth profiles for esoteric charts."
+    },
+    "/users/{userId}/readings/{readingId}": {
+      "schema": { "$ref": "#/entities/SavedReading" },
+      "description": "Per-user journal of Tarot spreads, I-Ching casts, Runes, and AI readings."
+    }
+  }
+}
